@@ -35,27 +35,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, submission: newSubmission });
   } catch (error) {
     console.error("Submission error:", error);
-    return NextResponse.json({ error: "Failed to save submission" }, { status: 500 });
-  }
-}
-
-// Get all submissions
-export async function GET() {
-  try {
-    let submissions = [];
-    if (fs.existsSync(filePath)) {
-      const fileContent = fs.readFileSync(filePath, "utf8");
-      submissions = JSON.parse(fileContent || "[]");
-    }
-
-    return NextResponse.json(submissions, {
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Cache-Control": "no-store, max-age=0",
-      },
-    });
-  } catch (error) {
-    console.error("Fetch submissions error:", error);
-    return NextResponse.json({ error: "Failed to fetch submissions" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to save submission" },
+      { status: 500 }
+    );
   }
 }

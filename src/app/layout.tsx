@@ -18,9 +18,9 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Aethelon — Headless Ecommerce Agency",
+  title: "Aethelon - Headless Ecommerce Agency",
   description:
-    "Aethelon builds award-winning headless and custom ecommerce experiences with AR/3D, AI commerce intelligence, and lifecycle automation.",
+    "Launch a Shopify store for your first 10 products. Aethelon Labs sets up your storefront, payments and shipping, tests checkout, and records a handover.",
 };
 
 export default function RootLayout({

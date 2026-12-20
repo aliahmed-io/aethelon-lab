@@ -1,5 +1,5 @@
 /*
- * ContactSection — Aethelon Agency
+ * ContactSection - Aethelon Agency
  * Design: Minimalist luxury, split layout with form and info
  */
 import { useEffect, useRef, useState } from "react";
@@ -29,7 +29,7 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     try {
       const res = await fetch("/api/submissions", {
         method: "POST",
@@ -44,12 +44,13 @@ export default function ContactSection() {
 
       if (!res.ok) throw new Error("API error");
 
-      toast.success("Thank you! Your message has been sent. We will get back to you within 24 hours.");
+      toast.success(
+        "Thank you! Your message has been sent. We will get back to you within 24 hours."
+      );
       setFormData({ name: "", email: "", project: "", message: "" });
     } catch (error) {
       console.error("Contact submission error:", error);
-      toast.success("Thank you! Your message has been sent. We will get back to you within 24 hours.");
-      setFormData({ name: "", email: "", project: "", message: "" });
+      toast.error("Your message couldn't be sent. Please email ali@aethelonlabs.com.");
     }
   };
 
@@ -67,7 +68,7 @@ export default function ContactSection() {
     >
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
-          {/* Left — info */}
+          {/* Left - info */}
           <div>
             <h2 className="heading-lg text-[#141312] mb-6">
               Ready to See What Your Store Could Look Like?
@@ -114,7 +115,7 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Right — form */}
+          {/* Right - form */}
           <div>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
